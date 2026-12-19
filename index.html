@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<title>آکادمی موسیقی | آموزش و تمرین تعاملی</title>
+<style>
+:root{--bg:#0b0b18;--panel:#17172a;--panel2:#22213a;--line:#393451;--text:#f7f1ff;--muted:#bcb4ce;--gold:#e9bd72;--cyan:#83d9d3;--pink:#e6a0c1;--green:#9bd6a7;--red:#ff9292;--violet:#9d8bd8;--shadow:0 12px 30px #03030a55}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% -10%,#45315e 0,transparent 34%),radial-gradient(ellipse at 100% 20%,#19384b 0,transparent 28%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.85;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:linear-gradient(145deg,#292640,#1b2034);color:var(--text);padding:10px 14px;border-radius:13px;transition:.18s}button:hover{border-color:var(--gold);transform:translateY(-1px)}button:active{transform:scale(.98)}button.primary{background:linear-gradient(135deg,#f0cf91,#d99c57);color:#211a2d;border:0;font-weight:bold;box-shadow:0 5px 16px #e9bd7233}button:disabled{opacity:.5;cursor:not-allowed}
+header{max-width:1180px;margin:auto;padding:28px 18px 22px;position:relative;overflow:hidden}
+header:after{content:"♫";position:absolute;left:8%;top:-40px;font-size:180px;color:#e9bd720d;transform:rotate(-12deg);pointer-events:none}
+header .eyebrow{color:var(--gold);font-size:.78rem;letter-spacing:2px}h1{font-size:clamp(1.7rem,5vw,2.7rem);margin:4px 0;background:linear-gradient(90deg,#fff1d2,#e9bd72 55%,#c9b9f4);-webkit-background-clip:text;background-clip:text;color:transparent}header p{color:var(--muted);margin:4px 0}
+.menu-wrap{position:sticky;top:0;z-index:10;padding:9px 16px;background:#0d0c1beF;backdrop-filter:blur(16px);border-block:1px solid #393451}
+.music-menu{max-width:1148px;margin:auto;border:1px solid #51466a;border-radius:15px;background:linear-gradient(120deg,#211d35,#172b3b);box-shadow:var(--shadow);overflow:hidden}
+.music-menu summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 15px;cursor:pointer;color:#f5e5c4;font-weight:bold}
+.music-menu summary::-webkit-details-marker{display:none}.music-menu summary:after{content:"⌄";font-size:1.25rem;color:var(--gold)}
+.menu-current{font-size:.83rem;color:var(--cyan);font-weight:normal;margin-right:auto}
+.menu-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:0 12px 13px}
+.menu-group{background:#121729;border:1px solid #34334d;border-radius:12px;padding:9px;display:grid;gap:6px;align-content:start}
+.menu-group b{color:var(--gold);font-size:.82rem;padding:0 5px 4px;border-bottom:1px solid #393451}
+.menu-group button{text-align:right;border-radius:9px;padding:7px 10px;background:#20243a;border-color:transparent;font-size:.88rem}
+.menu-group button.active{background:linear-gradient(100deg,#66517b,#345a67);border-color:#b99a72;color:#fff}
+main{max-width:1180px;margin:20px auto;padding:0 16px 60px}.section{display:none}.section.active{display:block;animation:fadein .24s ease}@keyframes fadein{from{opacity:.3;transform:translateY(5px)}to{opacity:1;transform:none}}
+.hero{background:linear-gradient(115deg,#302341,#1b3544 75%,#25233d);border:1px solid #554664;padding:22px;border-radius:21px;margin-bottom:16px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:after{content:"♪";position:absolute;left:20px;bottom:-45px;font-size:130px;color:#ffffff0b;pointer-events:none}
+.hero h2{margin:0 0 6px;color:#f5d69f}.hero p{color:#d0c7dc;margin:0;max-width:850px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.card{background:linear-gradient(150deg,#1b1b30,#141c2b);border:1px solid #37364f;border-radius:18px;padding:17px;min-width:0;box-shadow:0 8px 22px #03030a2b}
+.card h3{margin:0 0 9px;color:var(--gold);font-size:1.08rem}.muted{color:var(--muted)}.small{font-size:.88rem;color:var(--muted)}.tag{display:inline-block;background:#302a46;border:1px solid #49405f;color:#d9c9ee;border-radius:99px;padding:3px 10px;margin:3px;font-size:.82rem}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.row button{flex:0 0 auto}label{display:block;color:var(--muted);font-size:.9rem;margin:8px 0 3px}input,select{width:100%;background:#101827;color:var(--text);border:1px solid #45415d;border-radius:11px;padding:10px;accent-color:var(--gold)}
+.note-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin:12px 0}.note{padding:13px 3px;text-align:center;background:linear-gradient(160deg,#2c2a46,#1c3443);border:1px solid #514765;border-radius:12px}.note b{display:block;font-size:1.15rem;color:var(--gold)}.note span{font-size:.75rem;color:var(--muted)}
+.result{background:#101827;border:1px solid #3b3b56;border-radius:14px;padding:14px;margin-top:12px}.big{font-size:2rem;color:var(--cyan);font-weight:bold}.meter{height:12px;background:#30304a;border-radius:20px;overflow:hidden;margin:12px 0}.meter>i{display:block;height:100%;width:50%;background:linear-gradient(90deg,var(--pink),var(--gold),var(--green));border-radius:20px}
+.gauge{width:min(100%,330px);margin:10px auto;display:block}
+ul{padding-right:20px}.list-clean{list-style:none;padding:0}.list-clean li{padding:8px 0;border-bottom:1px solid #302f48}
+footer{text-align:center;color:var(--muted);padding:20px;font-size:.82rem;border-top:1px solid #28283e}
+@media(max-width:650px){.menu-groups{grid-template-columns:1fr 1fr}.menu-group:last-child{grid-column:1/-1}}
+@media(max-width:420px){header{padding-top:18px}.menu-groups{grid-template-columns:1fr}.menu-group:last-child{grid-column:auto}.note-grid{gap:4px}.note{padding:9px 1px}.note b{font-size:1rem}.card{padding:14px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="eyebrow">LEARN · LISTEN · PRACTICE</div>
+ <h1>آکادمی تعاملی موسیقی</h1>
+ <p>از شناخت نت‌ها تا گوش‌پروری، موسیقی ایرانی، مترونوم و کوک ساز</p>
+</header>
+<div class="menu-wrap">
+ <details class="music-menu" id="musicMenu">
+  <summary><span>☰ فهرست آکادمی</span><span class="menu-current" id="menuCurrent">خانه</span></summary>
+  <div class="menu-groups">
+   <div class="menu-group"><b>آموزش و تمرین</b>
+    <button class="active" data-page="home">⌂ خانه</button><button data-page="theory">♬ تئوری موسیقی</button><button data-page="scales">♫ گام و آکورد</button><button data-page="ear">◎ تمرین گوش</button>
+   </div>
+   <div class="menu-group"><b>شناخت موسیقی</b>
+    <button data-page="iran">♧ موسیقی ایرانی</button><button data-page="instruments">♢ سازشناسی</button>
+   </div>
+   <div class="menu-group"><b>ابزارهای موسیقی</b>
+    <button data-page="rhythm">◷ ریتم و مترونوم</button><button data-page="tuner">⌁ تیونر و تشخیص صدا</button>
+   </div>
+  </div>
+ </details>
+</div>
+<main>
+<section class="section active" id="home">
+ <div class="hero"><h2>موسیقی را بفهم، بشنو و تجربه کن 🎵</h2><p>این آکادمی یک محیط آموزشی و تمرینی است. برای شنیدن صداها از دکمه‌های پخش استفاده کن و برای تیونر، صفحه باید از HTTPS باز شود و دسترسی میکروفون مجاز باشد.</p></div>
+ <div class="grid">
+  <article class="card"><h3>🎼 تئوری موسیقی</h3><p>نت، کلید، کشش، فاصله، پرده و نیم‌پرده را با مثال صوتی یاد بگیر.</p><button onclick="go('theory')">ورود به آموزش</button></article>
+  <article class="card"><h3>🎹 گام‌ها و آکوردها</h3><p>ساختار گام‌های ماژور و مینور و آکوردهای پایه را بشنو.</p><button onclick="go('scales')">مشاهده گام‌ها</button></article>
+  <article class="card"><h3>🥁 ریتم و مترونوم</h3><p>میزان‌نماها را بشناس و با ضرب قابل تنظیم تمرین کن.</p><button onclick="go('rhythm')">شروع تمرین ریتم</button></article>
+  <article class="card"><h3>🎻 موسیقی ایرانی</h3><p>دستگاه‌ها، آوازها، گوشه‌ها و مفهوم فواصل موسیقی ایرانی.</p><button onclick="go('iran')">شناخت موسیقی ایرانی</button></article>
+  <article class="card"><h3>🎸 تیونر</h3><p>با میکروفون گوشی صدای ساز را تحلیل و نزدیک‌ترین نت را پیدا کن.</p><button onclick="go('tuner')">باز کردن تیونر</button></article>
+  <article class="card"><h3>👂 گوش‌پروری</h3><p>نت شنیده‌شده را تشخیص بده و مهارت شنیداری‌ات را تمرین کن.</p><button onclick="go('ear')">تمرین تشخیص نت</button></article>
+ </div>
+ <div class="card" style="margin-top:14px"><h3>راهنمای استفاده</h3><ul><li>صدای نمونه‌ها از بلندگوی دستگاه پخش می‌شود؛ صدای گوشی را تنظیم کن.</li><li>میکروفون در مرورگرهای موبایل معمولاً فقط در بستر امن HTTPS یا localhost فعال می‌شود.</li><li>تیونر برای صدای تک‌نتی مناسب‌تر است؛ صدای چند سیم هم‌زمان ممکن است تشخیص را دشوار کند.</li></ul></div>
+</section>
+
+<section class="section" id="theory">
+ <div class="hero"><h2>مبانی و علوم پایه تئوری موسیقی</h2><p>موسیقی غربی معمولاً از ۱۲ نیم‌پرده در هر اکتاو استفاده می‌کند؛ در موسیقی ایرانی فواصل ظریف‌تری نیز وجود دارد.</p></div>
+ <div class="grid">
+  <article class="card"><h3>هفت نت اصلی</h3><div class="note-grid" id="notes"></div><button onclick="playScale([60,62,64,65,67,69,71,72])">▶ پخش هفت نت و اکتاو</button><p class="small">نام لاتین: C D E F G A B. پس از B دوباره به C می‌رسیم.</p></article>
+  <article class="card"><h3>پرده و نیم‌پرده</h3><p><b>نیم‌پرده:</b> کوچک‌ترین فاصله در تقسیم‌بندی ۱۲ قسمتی رایج موسیقی غربی؛ مثلاً می تا فا.</p><p><b>پرده:</b> برابر دو نیم‌پرده؛ مثلاً دو تا ر.</p><p><b>ربع‌پرده:</b> در توصیف آموزشی، نصف نیم‌پرده است. در موسیقی ایرانی برای توضیح برخی فواصل به کار می‌رود، اما کوک و اجرای واقعی همه گوشه‌ها الزاماً به شبکه ثابت ربع‌پرده محدود نیست.</p><div class="row"><button onclick="play(60)">دو</button><button onclick="play(61)">دو دیز</button><button onclick="play(60.5)">نمونه میانی تقریبی</button><button onclick="play(62)">ر</button></div><p class="small">نمونه میانی با فرکانس محاسباتی ساخته می‌شود و فقط نمایش شنیداری تقریبی است.</p></article>
+  <article class="card"><h3>دیرند و کشش نت‌ها</h3><ul><li>نت گرد: ۴ ضرب در میزان ۴/۴</li><li>نت سفید: ۲ ضرب</li><li>نت سیاه: ۱ ضرب</li><li>نت چنگ: نیم ضرب</li><li>نت دولاچنگ: یک‌چهارم ضرب</li></ul><p class="small">مقدار دقیق کشش به میزان‌نما و تمپو وابسته است.</p></article>
+  <article class="card"><h3>علائم تغییر دهنده</h3><p><b>دیز (♯):</b> نت را در سیستم ۱۲ نیم‌پرده‌ای یک نیم‌پرده بالاتر می‌برد.</p><p><b>بمل (♭):</b> یک نیم‌پرده پایین‌تر.</p><p><b>بکار (♮):</b> اثر دیز یا بمل قبلی را در همان جایگاه خنثی می‌کند.</p></article>
+ </div>
+</section>
+
+<section class="section" id="scales">
+ <div class="hero"><h2>گام‌ها و آکوردها</h2><p>گام مجموعه‌ای از نت‌ها با ترتیب و الگوی فاصله‌ای مشخص است. نت پایه، حس و مرکز ثقل گام را تعیین می‌کند.</p></div>
+ <div class="grid">
+  <article class="card"><h3>ساخت و شنیدن گام</h3><label>نت پایه</label><select id="root"></select><label>نوع گام</label><select id="scaleType"><option value="major">ماژور</option><option value="minor">مینور طبیعی</option><option value="harmonic">مینور هارمونیک</option><option value="pent">پنتاتونیک ماژور</option><option value="blues">بلوز</option></select><div class="result" id="scaleResult"></div><button class="primary" onclick="playChosenScale()">▶ پخش گام</button></article>
+  <article class="card"><h3>آکوردها</h3><label>نت پایه آکورد</label><select id="chordRoot"></select><label>نوع آکورد</label><select id="chordType"><option value="maj">ماژور</option><option value="min">مینور</option><option value="dim">کاسته</option><option value="aug">افزوده</option><option value="sus2">sus2</option><option value="sus4">sus4</option><option value="maj7">ماژور هفت</option><option value="min7">مینور هفت</option><option value="dom7">هفت نمایان</option></select><div class="result" id="chordResult"></div><button class="primary" onclick="playChord()">▶ پخش آکورد</button></article>
+ </div>
+ <div class="card" style="margin-top:14px"><h3>حس و رنگ گام‌ها</h3><p>در موسیقی، حس یک گام فقط از ماژور یا مینور بودن نمی‌آید؛ تمپو، ملودی، سازبندی، شدت اجرا و زمینه فرهنگی هم اثر دارند.</p><ul><li><b>ماژور:</b> در بسیاری از قطعات پاپ و کلاسیک، روشن یا باطراوت تداعی می‌شود.</li><li><b>مینور طبیعی:</b> اغلب رنگی تأملی، آرام یا اندوهگین دارد.</li><li><b>مینور هارمونیک:</b> به‌دلیل درجه هفتم بالارفته، کشش قوی‌تری به نت پایه ایجاد می‌کند و رنگی نمایشی یا شرقی‌نما می‌تواند داشته باشد.</li><li><b>بلوز:</b> رنگی بیانگر و انعطاف‌پذیر دارد و در بلوز و راک بسیار شنیده می‌شود.</li></ul></div>
+</section>
+
+<section class="section" id="rhythm">
+ <div class="hero"><h2>ریتم، میزان‌نما و مترونوم</h2><p>تمپو با واحد BPM یعنی تعداد ضرب در دقیقه سنجیده می‌شود. میزان‌نما تعداد و نوع ضرب‌های هر میزان را مشخص می‌کند.</p></div>
+ <div class="grid">
+  <article class="card"><h3>مترونوم</h3><div class="big frequency" id="bpmLabel">♩ ۸۰ BPM</div><label>سرعت (BPM)</label><input id="bpm" type="range" min="30" max="240" value="80"><div class="row"><label>صورت میزان‌نما<select id="beats"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>9</option><option>12</option></select></label><label>تأکید ضرب اول<select id="accent"><option value="yes">روشن</option><option value="no">خاموش</option></select></label></div><div class="result"><div class="big" id="beatNow">—</div><p class="small" id="barText">میزان ۴/۴</p></div><div class="row"><button class="primary" id="metroBtn" onclick="toggleMetro()">▶ شروع</button><button onclick="tapTempo()">ضرب‌گیری دستی</button></div><p class="small" id="tapText">برای محاسبه تمپو، چند بار با فاصله منظم ضرب‌گیری کن.</p></article>
+  <article class="card"><h3>آشنایی با میزان‌ها</h3><ul class="list-clean"><li><b>۲/۴:</b> دو ضرب؛ رایج در مارش و برخی رقص‌ها.</li><li><b>۳/۴:</b> سه ضرب؛ حس چرخشی و والس‌مانند.</li><li><b>۴/۴:</b> چهار ضرب؛ بسیار رایج در پاپ، راک و بسیاری سبک‌ها.</li><li><b>۶/۸:</b> دو گروه سه‌تایی یا شش تقسیم؛ در بسیاری از قطعات ایرانی و پاپ شنیده می‌شود.</li><li><b>۵/۴ و ۷/۸:</b> میزان‌های لَنگ با گروه‌بندی‌های متنوع.</li></ul><p class="small">حس ریتم قطعی نیست و به الگوی تأکید، سرعت و سبک اجرا بستگی دارد.</p></article>
+  <article class="card"><h3>الگوهای ریتمیک برای شنیدن</h3><div class="row"><button onclick="playPattern([1,0,1,0])">چهار ضرب ساده</button><button onclick="playPattern([1,0,0,1,0,0])">شش‌هشتم ساده</button><button onclick="playPattern([1,0,1,1,0,1,0])">الگوی هفت‌تایی</button></div><p class="small">۱ = ضرب شنیداری، ۰ = سکوت؛ نمونه‌ها ساده‌سازی آموزشی‌اند.</p></article>
+ </div>
+</section>
+
+<section class="section" id="iran">
+ <div class="hero"><h2>ردیف و دستگاه‌های موسیقی ایرانی</h2><p>در طبقه‌بندی رایج، هفت دستگاه اصلی و پنج آواز وابسته معرفی می‌شوند. هر دستگاه مجموعه‌ای از گوشه‌ها، مسیرهای ملودیک و ویژگی‌های اجرایی دارد.</p></div>
+ <div class="grid" id="dastgahs"></div>
+ <div class="card" style="margin-top:14px"><h3>پنج آواز مشهور وابسته</h3><div class="grid">
+ <div><b>ابوعطا</b><p class="small">وابسته به شور؛ با بیان آوازی و حالتی روایت‌گر.</p></div><div><b>بیات ترک</b><p class="small">وابسته به شور؛ دارای گوشه‌ها و شخصیت ملودیک ویژه.</p></div><div><b>افشاری</b><p class="small">وابسته به شور؛ اغلب با بیان درون‌گرا و تأملی.</p></div><div><b>دشتی</b><p class="small">وابسته به شور؛ در بسیاری اجراها رنگی لطیف و روستایی دارد.</p></div><div><b>بیات اصفهان</b><p class="small">وابسته به همایون؛ با حرکت‌های ملودیک و بیان تغزلی.</p></div>
+ </div></div>
+ <div class="card" style="margin-top:14px"><h3>نکته مهم درباره فواصل ایرانی</h3><p>فواصل در موسیقی دستگاهی را نمی‌توان همیشه با کوک مساوی ۱۲ قسمتی یا یک ربع‌پرده ثابت توضیح داد. جای دقیق برخی درجات با گوشه، مسیر ملودی، شیوه نوازندگی، منطقه و سنت اجرایی تغییر می‌کند. برای شناخت دقیق‌تر باید نمونه‌های معتبر ردیف را شنید و با استاد یا مرجع تخصصی تطبیق داد.</p></div>
+</section>
+
+<section class="section" id="instruments">
+ <div class="hero"><h2>سازشناسی و خانواده‌های ساز</h2><p>سازها را می‌توان بر اساس شیوه تولید صدا، جنس ارتعاش و روش نوازندگی دسته‌بندی کرد.</p></div>
+ <div class="grid">
+  <article class="card"><h3>سازهای زهی</h3><p>صدا از ارتعاش سیم تولید می‌شود.</p><span class="tag">مضرابی</span><span class="tag">آرشه‌ای</span><span class="tag">کوبه‌ای-سیمی</span><ul><li>تار، سه‌تار، سنتور، عود، قانون</li><li>کمانچه، ویولن، ویولنسل</li><li>گیتار، هارپ، پیانو (سیم‌ها با چکش نواخته می‌شوند)</li></ul></article>
+  <article class="card"><h3>سازهای بادی</h3><p>با ارتعاش ستون هوا در لوله یا محفظه صدا تولید می‌شود.</p><span class="tag">چوبی</span><span class="tag">برنجی</span><ul><li>نی، فلوت، کلارینت، ابوا، ساکسوفون</li><li>ترومپت، ترومبون، هورن</li></ul></article>
+  <article class="card"><h3>سازهای کوبه‌ای</h3><p>با ضربه، تکان یا مالش، ارتعاش ایجاد می‌کنند.</p><span class="tag">با ارتفاع صوت معین</span><span class="tag">بدون ارتفاع معین</span><ul><li>تنبک، دف، دایره، طبل، کاخن</li><li>زیلوفون، ماریمبا، تیمپانی</li></ul></article>
+  <article class="card"><h3>سازهای کلاویه‌ای و الکترونیک</h3><p>کلاویه‌ای‌ها یک خانواده مستقل از نظر شیوه اجرا هستند و ممکن است از سازوکارهای صوتی متفاوت استفاده کنند.</p><ul><li>پیانو، ارگ، آکاردئون</li><li>کیبورد، سینتی‌سایزر و سازهای دیجیتال</li></ul></article>
+ </div>
+ <div class="card" style="margin-top:14px"><h3>چند ساز ایرانی</h3><p><b>تار:</b> ساز زهی مضرابی با کاسه و دسته و شش سیم در ساختار رایج امروزی.</p><p><b>سه‌تار:</b> ساز زهی مضرابی با صدایی ظریف و طنین خاص.</p><p><b>کمانچه:</b> ساز زهی آرشه‌ای با قابلیت بیان ریزه‌کاری‌های ملودیک.</p><p><b>سنتور:</b> ساز زهی کوبه‌ای با سیم‌های متعدد که با مضراب نواخته می‌شود.</p><p><b>نی:</b> ساز بادی با شیوه دمیدن و انگشت‌گذاری ویژه.</p><p><b>تنبک و دف:</b> سازهای کوبه‌ای مهم در موسیقی ایرانی.</p></div>
+</section>
+
+<section class="section" id="ear">
+ <div class="hero"><h2>تمرین گوش و تشخیص نت</h2><p>یک نت تصادفی بشنو و نام آن را حدس بزن. برای شروع می‌توانی از اکتاو میانی استفاده کنی.</p></div>
+ <div class="grid">
+  <article class="card"><h3>آزمون تشخیص نت</h3><button class="primary" onclick="newQuiz()">▶ پخش نت جدید</button><p id="quizPrompt" class="muted">برای شروع دکمه را بزن.</p><div class="grid" id="quizOptions"></div><div class="result" id="quizResult">پاسخ تو اینجا نمایش داده می‌شود.</div><p class="small">این تمرین برای آشنایی اولیه است؛ تشخیص دقیق زیر و بمی با تمرین منظم گوش تقویت می‌شود.</p></article>
+  <article class="card"><h3>تمرین فاصله</h3><p>فاصله دو نت را بشنو و تعداد نیم‌پرده‌ها را حدس بزن.</p><button onclick="newInterval()">▶ پخش دو نت</button><div class="row"><button onclick="answerInterval(1)">۱</button><button onclick="answerInterval(2)">۲</button><button onclick="answerInterval(3)">۳</button><button onclick="answerInterval(4)">۴</button><button onclick="answerInterval(5)">۵</button><button onclick="answerInterval(7)">۷</button></div><div class="result" id="intervalResult">ابتدا دو نت را پخش کن.</div></article>
+ </div>
+</section>
+
+<section class="section" id="tuner">
+ <div class="hero"><h2>تیونر و تشخیص نت با میکروفون</h2><p>صدای ساز یا آواز را دریافت می‌کند، فرکانس پایه را تخمین می‌زند و نزدیک‌ترین نت در سیستم ۱۲ نیم‌پرده‌ای را نشان می‌دهد.</p></div>
+ <div class="grid">
+  <article class="card"><h3>تیونر دیجیتال و آنالوگ</h3><div class="row"><button class="primary" id="micBtn" onclick="toggleMic()">🎙 فعال‌سازی میکروفون</button><button onclick="stopMic()">توقف</button></div><div class="result" style="text-align:center"><div class="big" id="pitchName">—</div><div class="frequency" id="freq">فرکانس: — Hz</div><div id="cents">اختلاف کوک: —</div><svg class="gauge" viewBox="0 0 320 180" role="img" aria-label="نمایشگر عقربه‌ای تیونر"><path d="M35 145 A125 125 0 0 1 285 145" fill="none" stroke="#33465f" stroke-width="14" stroke-linecap="round"/><path d="M35 145 A125 125 0 0 1 160 20" fill="none" stroke="#d88e9c" stroke-width="5"/><path d="M160 20 A125 125 0 0 1 285 145" fill="none" stroke="#8ed6a4" stroke-width="5"/><line x1="160" y1="145" x2="160" y2="35" stroke="#e8bd68" stroke-width="4" stroke-linecap="round" id="needle" transform="rotate(0 160 145)"/><circle cx="160" cy="145" r="9" fill="#e8bd68"/><text x="30" y="169" fill="#a9b8ce" font-size="12">♭</text><text x="160" y="13" fill="#a9b8ce" font-size="12" text-anchor="middle">۰</text><text x="290" y="169" fill="#a9b8ce" font-size="12">♯</text></svg><div class="meter"><i id="tuneMeter"></i></div><p class="small">عقربه به چپ: بم‌تر از نت هدف · وسط: نزدیک کوک · راست: زیرتر از نت هدف</p></div><p id="micStatus" class="small">برای شروع، اجازه دسترسی به میکروفون را صادر کن. از هدفون استفاده نکن تا صدای ساز وارد میکروفون شود. اگر فایل را مستقیم از Downloads باز کرده‌ای، Chrome ممکن است به‌دلیل file:// اجازه میکروفون ندهد.</p></article>
+  <article class="card"><h3>تشخیص گام از روی صدا</h3><p>این قابلیت از نت‌های شنیده‌شده در زمان کوتاه، مجموعه‌ای تقریبی می‌سازد و گام‌های محتمل را پیشنهاد می‌دهد. برای نتیجه بهتر، یک ملودی تک‌صدایی و واضح اجرا کن.</p><button onclick="startKeyDetect()">شروع تحلیل گام (۱۰ ثانیه)</button><div class="result" id="keyResult">هنوز تحلیلی انجام نشده است.</div><p class="small">تشخیص گام از صدای زنده قطعی نیست؛ نت‌های گذرا، هارمونیک‌ها، سازهای چندصدایی و فواصل ایرانی می‌توانند نتیجه را تغییر دهند. این تحلیل‌گر فعلاً برای گام‌های ۱۲ نیم‌پرده‌ای طراحی شده است.</p></article>
+ </div>
+</section>
+</main>
+<footer>آکادمی تعاملی موسیقی · نسخه آموزشی مستقل · برای عملکرد میکروفون از مرورگر به‌روز و اتصال امن استفاده کن.</footer>
+<script>
+const noteNames=['دو','دو♯ / ر♭','ر','ر♯ / می♭','می','فا','فا♯ / سل♭','سل','سل♯ / لا♭','لا','لا♯ / سی♭','سی'];
+const latin=['C','C♯/D♭','D','D♯/E♭','E','F','F♯/G♭','G','G♯/A♭','A','A♯/B♭','B'];
+const $=id=>document.getElementById(id);
+let audioCtx=null, metroTimer=null, beatCount=0, micStream=null, analyser=null, micSource=null, micRAF=null, keyTimer=null, keySamples=[], tapTimes=[];
+function ctx(){if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx}
+function tone(freq,duration=.45,when=0,wave='sine',volume=.18){const c=ctx(),o=c.createOscillator(),g=c.createGain();o.type=wave;o.frequency.setValueAtTime(freq,c.currentTime+when);g.gain.setValueAtTime(.0001,c.currentTime+when);g.gain.exponentialRampToValueAtTime(volume,c.currentTime+when+.015);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+when+duration);o.connect(g);g.connect(c.destination);o.start(c.currentTime+when);o.stop(c.currentTime+when+duration+.03)}
+function midiFreq(n){return 440*Math.pow(2,(n-69)/12)}
+function play(midi){tone(midiFreq(midi),.55,0,'triangle')}
+function playScale(arr){arr.forEach((n,i)=>tone(midiFreq(n),.38,i*.43,'triangle'))}
+const pageTitles={home:'خانه',theory:'تئوری موسیقی',scales:'گام و آکورد',rhythm:'ریتم و مترونوم',iran:'موسیقی ایرانی',instruments:'سازشناسی',ear:'تمرین گوش',tuner:'تیونر و تشخیص صدا'};
+function go(page){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===page));document.querySelectorAll('.menu-group button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('menuCurrent').textContent=pageTitles[page]||'آکادمی';$('musicMenu').open=false;window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.menu-group button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+$('notes').innerHTML=noteNames.filter((_,i)=>[0,2,4,5,7,9,11].includes(i)).map((n)=>{let i=noteNames.indexOf(n);return `<button class="note" onclick="play(60+${i})"><b>${n}</b><span>${latin[i]}</span></button>`}).join('')+
+`<div style="grid-column:1/-1;color:var(--gold);font-weight:bold;margin-top:7px">علائم تغییر دهنده</div>
+<div style="grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px">
+<button class="note" onclick="play(61)"><b>♯ دیز</b><span>نیم‌پرده بالاتر</span></button>
+<button class="note" onclick="play(59)"><b>♭ بمل</b><span>نیم‌پرده پایین‌تر</span></button>
+<button class="note" onclick="play(60)"><b>♮ بکار</b><span>خنثی‌کردن تغییر</span></button>
+</div>`;
+function fillSelect(id){$(id).innerHTML=noteNames.map((n,i)=>`<option value="${i}">${n} (${latin[i]})</option>`).join('')}
+fillSelect('root');fillSelect('chordRoot');
+const scaleIntervals={major:[0,2,4,5,7,9,11,12],minor:[0,2,3,5,7,8,10,12],harmonic:[0,2,3,5,7,8,11,12],pent:[0,2,4,7,9,12],blues:[0,3,5,6,7,10,12]};
+const scaleLabels={major:'ماژور',minor:'مینور طبیعی',harmonic:'مینور هارمونیک',pent:'پنتاتونیک ماژور',blues:'بلوز'};
+function chosenScale(){let r=+$('root').value,t=$('scaleType').value;return {r,t,ns:scaleIntervals[t].map(x=>60+r+x)}}
+function updateScale(){let s=chosenScale();$('scaleResult').innerHTML=`<b>${noteNames[s.r]} ${scaleLabels[s.t]}</b><p>${s.ns.map(n=>noteNames[n%12]).join(' · ')}</p><span class="small">الگوی نیم‌پرده‌ای: ${scaleIntervals[s.t].slice(1).map((x,i)=>x-scaleIntervals[s.t][i]).join(' - ')}</span>`}
+$('root').addEventListener('change',updateScale);$('scaleType').addEventListener('change',updateScale);updateScale();
+function playChosenScale(){playScale(chosenScale().ns)}
+const chordIntervals={maj:[0,4,7],min:[0,3,7],dim:[0,3,6],aug:[0,4,8],sus2:[0,2,7],sus4:[0,5,7],maj7:[0,4,7,11],min7:[0,3,7,10],dom7:[0,4,7,10]};
+const chordLabels={maj:'ماژور',min:'مینور',dim:'کاسته',aug:'افزوده',sus2:'sus2',sus4:'sus4',maj7:'ماژور هفت',min7:'مینور هفت',dom7:'هفت نمایان'};
+function chordData(){let r=+$('chordRoot').value,t=$('chordType').value;return {r,t,ns:chordIntervals[t].map(x=>60+r+x)}}
+function updateChord(){let c=chordData();$('chordResult').innerHTML=`<b>${noteNames[c.r]} ${chordLabels[c.t]}</b><p>${c.ns.map(n=>noteNames[n%12]).join(' · ')}</p><span class="small">فواصل از پایه: ${chordIntervals[c.t].join('، ')} نیم‌پرده</span>`}
+$('chordRoot').addEventListener('change',updateChord);$('chordType').addEventListener('change',updateChord);updateChord();
+function playChord(){let c=chordData();c.ns.forEach(n=>tone(midiFreq(n),1,0,'triangle',.11))}
+const dastgahs=[
+['شور','از بنیادی‌ترین دستگاه‌ها؛ دارای آوازهای ابوعطا، بیات ترک، افشاری و دشتی. گوشه‌های متنوعی با رنگ‌های روایی و تغزلی دارد.'],
+['ماهور','ساختاری نزدیک به فضای ماژور در برخی توصیف‌ها؛ گسترده، روشن و مناسب جمله‌پردازی‌های متنوع.'],
+['همایون','دارای بیان تغزلی و پرکشش؛ آواز بیات اصفهان به آن وابسته دانسته می‌شود.'],
+['سه‌گاه','با درجات و فواصل شاخص و حرکت‌های ملودیک ویژه؛ از دستگاه‌های مهم در بداهه‌نوازی.'],
+['چهارگاه','دارای انرژی و تحرک ملودیک؛ جمله‌های پرقدرت و فرودهای مشخص.'],
+['نوا','در بسیاری روایت‌ها آرام و متفکرانه توصیف می‌شود؛ شخصیت مستقل و گوشه‌های ویژه دارد.'],
+['راست‌پنجگاه','دستگاهی با ظرفیت ترکیب و گردش در فضاهای متنوع ردیفی و گوشه‌های متعدد.']
+];
+$('dastgahs').innerHTML=dastgahs.map((d,i)=>`<article class="card"><h3>${i+1}. دستگاه ${d[0]}</h3><p>${d[1]}</p><span class="tag">ردیف موسیقی ایرانی</span></article>`).join('');
+$('bpm').addEventListener('input',()=>{$('bpmLabel').textContent='♩ '+$('bpm').value+' BPM'});
+function clickBeat(){let c=ctx(),now=c.currentTime;let osc=c.createOscillator(),g=c.createGain();osc.type='square';osc.frequency.value=beatCount===0?1250:850;g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(.18,now+.004);g.gain.exponentialRampToValueAtTime(.0001,now+.065);osc.connect(g);g.connect(c.destination);osc.start(now);osc.stop(now+.08);$('beatNow').textContent=(beatCount+1)+' / '+$('beats').value;beatCount=(beatCount+1)%+$('beats').value}
+function toggleMetro(){if(metroTimer){clearInterval(metroTimer);metroTimer=null;$('metroBtn').textContent='▶ شروع';$('beatNow').textContent='—';return}beatCount=0;clickBeat();metroTimer=setInterval(clickBeat,60000/+$('bpm').value);$('metroBtn').textContent='■ توقف';$('barText').textContent='میزان '+$('beats').value+'/4'}
+$('bpm').addEventListener('change',()=>{if(metroTimer){clearInterval(metroTimer);metroTimer=setInterval(clickBeat,60000/+$('bpm').value)}});
+$('beats').addEventListener('change',()=>{beatCount=0;$('barText').textContent='میزان '+$('beats').value+'/4'});
+function tapTempo(){let t=Date.now();tapTimes.push(t);tapTimes=tapTimes.filter(x=>t-x<6000);if(tapTimes.length>1){let dif=[];for(let i=1;i<tapTimes.length;i++)dif.push(tapTimes[i]-tapTimes[i-1]);let avg=dif.reduce((a,b)=>a+b,0)/dif.length;$('bpm').value=Math.max(30,Math.min(240,Math.round(60000/avg)));$('bpmLabel').textContent='♩ '+$('bpm').value+' BPM'}$('tapText').textContent=tapTimes.length+' ضرب ثبت شد.'}
+function playPattern(arr){let beat=60/+$('bpm').value;arr.forEach((v,i)=>{if(v)tone(i===0?1200:850,.09,i*beat,'square',.12)})}
+let quizAnswer=null;
+function newQuiz(){quizAnswer=Math.floor(Math.random()*12);let midi=60+quizAnswer;play(midi);$('quizPrompt').textContent='کدام نت را شنیدی؟';$('quizResult').textContent='یکی از گزینه‌ها را انتخاب کن.';$('quizOptions').innerHTML=noteNames.map((n,i)=>`<button onclick="checkQuiz(${i})">${n}</button>`).join('')}
+function checkQuiz(i){$('quizResult').innerHTML=i===quizAnswer?'درست گفتی! 👏':'این بار نه؛ پاسخ درست: '+noteNames[quizAnswer];if(i!==quizAnswer)play(60+quizAnswer)}
+let intervalAnswer=null;
+function newInterval(){intervalAnswer=1+Math.floor(Math.random()*7);let base=60+Math.floor(Math.random()*12);tone(midiFreq(base),.4,0);tone(midiFreq(base+intervalAnswer),.4,.65);$('intervalResult').textContent='فاصله چند نیم‌پرده است؟'}
+function answerInterval(n){$('intervalResult').textContent=intervalAnswer===null?'اول نمونه را پخش کن.':n===intervalAnswer?'آفرین، درست است!':'پاسخ درست '+intervalAnswer+' نیم‌پرده بود.'}
+function autoCorrelate(buf,sampleRate){let SIZE=buf.length,rms=0;for(let i=0;i<SIZE;i++)rms+=buf[i]*buf[i];rms=Math.sqrt(rms/SIZE);if(rms<.012)return -1;let r1=0,r2=SIZE-1,thres=.2;for(let i=0;i<SIZE/2;i++)if(Math.abs(buf[i])<thres){r1=i;break}for(let i=1;i<SIZE/2;i++)if(Math.abs(buf[SIZE-i])<thres){r2=SIZE-i;break}let data=buf.slice(r1,r2),n=data.length,corr=new Array(n).fill(0);for(let lag=0;lag<n;lag++){for(let j=0;j<n-lag;j++)corr[lag]+=data[j]*data[j+lag]}let d=0;while(d+1<n&&corr[d]>corr[d+1])d++;let max=-1,period=-1;for(let i=d;i<n;i++)if(corr[i]>max){max=corr[i];period=i}if(period<=0)return -1;let x1=corr[period-1]||0,x2=corr[period],x3=corr[period+1]||0,a=(x1+x3-2*x2)/2,b=(x3-x1)/2;if(a)period-=b/(2*a);return sampleRate/period}
+function freqInfo(f){let midi=69+12*Math.log2(f/440),near=Math.round(midi),cents=(midi-near)*100;return {midi:near,cents,name:noteNames[(near%12+12)%12],oct:Math.floor(near/12)-1}}
+async function startMic(){
+ if(!window.isSecureContext || !navigator.mediaDevices?.getUserMedia){
+  const proto=location.protocol;
+  throw new Error(proto==='file:'?'این فایل مستقیماً از حافظه گوشی باز شده است. Chrome در این حالت معمولاً میکروفون را مسدود می‌کند. برای تست، پروژه باید از HTTPS باز شود؛ در نسخه اپ نیز مجوز میکروفون باید در WebView از سمت اندروید تأیید شود.':'دسترسی میکروفون در این بستر امن نیست. صفحه را از HTTPS باز کن.');
+ }
+ try{micStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}
+ catch(e){
+  const messages={NotAllowedError:'مجوز میکروفون رد شده یا دسترسی سایت در تنظیمات Chrome مسدود است.',PermissionDeniedError:'مجوز میکروفون رد شده است. مجوز سایت را در تنظیمات Chrome بررسی کن.',NotFoundError:'هیچ میکروفونی در دستگاه پیدا نشد.',NotReadableError:'میکروفون در برنامه دیگری در حال استفاده است یا سیستم اجازه دسترسی نمی‌دهد.',OverconstrainedError:'تنظیمات درخواستی میکروفون پشتیبانی نمی‌شود.'};
+  throw new Error(messages[e.name]||('خطای میکروفون: '+e.message));
+ }let c=ctx();analyser=c.createAnalyser();analyser.fftSize=4096;micSource=c.createMediaStreamSource(micStream);micSource.connect(analyser);let buf=new Float32Array(analyser.fftSize);function loop(){if(!analyser)return;analyser.getFloatTimeDomainData(buf);let f=autoCorrelate(buf,c.sampleRate);if(f>45&&f<1500){let info=freqInfo(f);$('pitchName').textContent=info.name+' · '+info.oct;$('freq').textContent='فرکانس: '+f.toFixed(1)+' Hz';$('cents').textContent='اختلاف کوک: '+(info.cents>0?'+':'')+info.cents.toFixed(1)+' سنت';let angle=Math.max(-45,Math.min(45,info.cents*.9));$('needle').setAttribute('transform',`rotate(${angle} 160 145)`);$('tuneMeter').style.width=(50+Math.max(-50,Math.min(50,info.cents))*.9)+'%';if(keyTimer)keySamples.push((info.midi%12+12)%12)}micRAF=requestAnimationFrame(loop)}loop()}
+async function toggleMic(){try{if(micStream){stopMic();return}$('micStatus').textContent='در انتظار مجوز میکروفون… اگر پیام مجوز ظاهر شد، گزینه اجازه‌دادن را انتخاب کن.';await startMic();$('micBtn').textContent='⏸ توقف دریافت';$('micStatus').textContent='میکروفون فعال است؛ یک نت کشیده و واضح اجرا کن.'}catch(e){$('micStatus').textContent='⚠ '+e.message+' اگر قبلاً مسدود کرده‌ای: در Chrome روی آیکون تنظیمات کنار نشانی سایت بزن و Microphone را روی Allow قرار بده؛ سپس صفحه را تازه‌سازی کن.'}}
+function stopMic(){if(micRAF)cancelAnimationFrame(micRAF);micRAF=null;if(micStream)micStream.getTracks().forEach(t=>t.stop());micStream=null;analyser=null;micSource=null;$('micBtn').textContent='🎙 فعال‌سازی میکروفون';$('micStatus').textContent='میکروفون متوقف شد.';if(keyTimer){clearTimeout(keyTimer);keyTimer=null}}
+function startKeyDetect(){if(!micStream){$('keyResult').textContent='ابتدا میکروفون را در همین صفحه فعال کن.';return}keySamples=[];keyTimer=setTimeout(()=>{keyTimer=null;let counts=Array(12).fill(0);keySamples.forEach(n=>counts[n]++);let ranked=counts.map((v,i)=>({v,i})).sort((a,b)=>b.v-a.v);let major=[0,2,4,5,7,9,11],minor=[0,2,3,5,7,8,10];let candidates=[];for(let r=0;r<12;r++){for(let [type,ints] of [['ماژور',major],['مینور طبیعی',minor]]){let score=ints.reduce((s,x)=>s+counts[(r+x)%12],0);candidates.push({r,type,score})}}candidates.sort((a,b)=>b.score-a.score);let total=counts.reduce((a,b)=>a+b,0);if(total<8){$('keyResult').textContent='نمونه کافی دریافت نشد؛ ملودی واضح‌تری اجرا کن و دوباره تلاش کن.';return}let top=candidates.slice(0,3);$('keyResult').innerHTML='<b>گام‌های محتمل:</b><ol>'+top.map(x=>`<li>${noteNames[x.r]} ${x.type} — امتیاز نسبی ${Math.round(x.score/total*100)}٪</li>`).join('')+'</ol><p class="small">نت‌های پرتکرار: '+ranked.slice(0,6).map(x=>noteNames[x.i]).join('، ')+'</p>';},10000);$('keyResult').textContent='در حال شنیدن… ۱۰ ثانیه ملودی تک‌صدایی اجرا کن.'}
+window.addEventListener('beforeunload',()=>{stopMic();if(metroTimer)clearInterval(metroTimer)});
+</script>
+</body></html>
