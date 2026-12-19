@@ -29,7 +29,7 @@ main{max-width:1180px;margin:20px auto;padding:0 16px 60px}.section{display:none
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
 .card{background:linear-gradient(150deg,#1b1b30,#141c2b);border:1px solid #37364f;border-radius:18px;padding:17px;min-width:0;box-shadow:0 8px 22px #03030a2b}
 .card h3{margin:0 0 9px;color:var(--gold);font-size:1.08rem}.muted{color:var(--muted)}.small{font-size:.88rem;color:var(--muted)}.tag{display:inline-block;background:#302a46;border:1px solid #49405f;color:#d9c9ee;border-radius:99px;padding:3px 10px;margin:3px;font-size:.82rem}
-.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.row button{flex:0 0 auto}label{display:block;color:var(--muted);font-size:.9rem;margin:8px 0 3px}input,select{width:100%;background:#101827;color:var(--text);border:1px solid #45415d;border-radius:11px;padding:10px;accent-color:var(--gold)}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.row button{flex:0 0 auto}label{display:block;color:var(--muted);font-size:.9rem;margin:8px 0 3px}input,select{width:100%;background:#101827;color:#f7f1ff!important;-webkit-text-fill-color:#f7f1ff;opacity:1;border:1px solid #45415d;border-radius:11px;padding:10px;accent-color:var(--gold);color-scheme:dark}select option{background:#17172a;color:#f7f1ff}
 .note-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin:12px 0}.note{padding:13px 3px;text-align:center;background:linear-gradient(160deg,#2c2a46,#1c3443);border:1px solid #514765;border-radius:12px}.note b{display:block;font-size:1.15rem;color:var(--gold)}.note span{font-size:.75rem;color:var(--muted)}
 .result{background:#101827;border:1px solid #3b3b56;border-radius:14px;padding:14px;margin-top:12px}.big{font-size:2rem;color:var(--cyan);font-weight:bold}.meter{height:12px;background:#30304a;border-radius:20px;overflow:hidden;margin:12px 0}.meter>i{display:block;height:100%;width:50%;background:linear-gradient(90deg,var(--pink),var(--gold),var(--green));border-radius:20px}
 .gauge{width:min(100%,330px);margin:10px auto;display:block}
@@ -72,7 +72,6 @@ footer{text-align:center;color:var(--muted);padding:20px;font-size:.82rem;border
   <article class="card"><h3>🎸 تیونر</h3><p>با میکروفون گوشی صدای ساز را تحلیل و نزدیک‌ترین نت را پیدا کن.</p><button onclick="go('tuner')">باز کردن تیونر</button></article>
   <article class="card"><h3>👂 گوش‌پروری</h3><p>نت شنیده‌شده را تشخیص بده و مهارت شنیداری‌ات را تمرین کن.</p><button onclick="go('ear')">تمرین تشخیص نت</button></article>
  </div>
- <div class="card" style="margin-top:14px"><h3>راهنمای استفاده</h3><ul><li>صدای نمونه‌ها از بلندگوی دستگاه پخش می‌شود؛ صدای گوشی را تنظیم کن.</li><li>میکروفون در مرورگرهای موبایل معمولاً فقط در بستر امن HTTPS یا localhost فعال می‌شود.</li><li>تیونر برای صدای تک‌نتی مناسب‌تر است؛ صدای چند سیم هم‌زمان ممکن است تشخیص را دشوار کند.</li></ul></div>
 </section>
 
 <section class="section" id="theory">
@@ -139,7 +138,6 @@ footer{text-align:center;color:var(--muted);padding:20px;font-size:.82rem;border
  </div>
 </section>
 </main>
-<footer>آکادمی تعاملی موسیقی · نسخه آموزشی مستقل · میکروفون تیونر با مجوز خود برنامهٔ اندروید کار می‌کند.</footer>
 <script>
 const noteNames=['دو','دو♯ / ر♭','ر','ر♯ / می♭','می','فا','فا♯ / سل♭','سل','سل♯ / لا♭','لا','لا♯ / سی♭','سی'];
 const latin=['C','C♯/D♭','D','D♯/E♭','E','F','F♯/G♭','G','G♯/A♭','A','A♯/B♭','B'];
