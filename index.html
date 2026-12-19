@@ -144,7 +144,7 @@ footer{text-align:center;color:var(--muted);padding:20px;font-size:.82rem;border
 const noteNames=['دو','دو♯ / ر♭','ر','ر♯ / می♭','می','فا','فا♯ / سل♭','سل','سل♯ / لا♭','لا','لا♯ / سی♭','سی'];
 const latin=['C','C♯/D♭','D','D♯/E♭','E','F','F♯/G♭','G','G♯/A♭','A','A♯/B♭','B'];
 const $=id=>document.getElementById(id);
-let audioCtx=null, metroTimer=null, beatCount=0, micStream=null, analyser=null, micSource=null, micRAF=null, keyTimer=null, keySamples=[], tapTimes=[];
+let audioCtx=null, metroTimer=null, beatCount=0, micStream=null, analyser=null, micSource=null, micRAF=null, micStarting=false, keyTimer=null, keySamples=[], tapTimes=[];
 function ctx(){if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx}
 function tone(freq,duration=.45,when=0,wave='sine',volume=.18){const c=ctx(),o=c.createOscillator(),g=c.createGain();o.type=wave;o.frequency.setValueAtTime(freq,c.currentTime+when);g.gain.setValueAtTime(.0001,c.currentTime+when);g.gain.exponentialRampToValueAtTime(volume,c.currentTime+when+.015);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+when+duration);o.connect(g);g.connect(c.destination);o.start(c.currentTime+when);o.stop(c.currentTime+when+duration+.03)}
 function midiFreq(n){return 440*Math.pow(2,(n-69)/12)}
@@ -213,28 +213,73 @@ function answerInterval(n){$('intervalResult').textContent=intervalAnswer===null
 function autoCorrelate(buf,sampleRate){let SIZE=buf.length,rms=0;for(let i=0;i<SIZE;i++)rms+=buf[i]*buf[i];rms=Math.sqrt(rms/SIZE);if(rms<.012)return -1;let r1=0,r2=SIZE-1,thres=.2;for(let i=0;i<SIZE/2;i++)if(Math.abs(buf[i])<thres){r1=i;break}for(let i=1;i<SIZE/2;i++)if(Math.abs(buf[SIZE-i])<thres){r2=SIZE-i;break}let data=buf.slice(r1,r2),n=data.length,corr=new Array(n).fill(0);for(let lag=0;lag<n;lag++){for(let j=0;j<n-lag;j++)corr[lag]+=data[j]*data[j+lag]}let d=0;while(d+1<n&&corr[d]>corr[d+1])d++;let max=-1,period=-1;for(let i=d;i<n;i++)if(corr[i]>max){max=corr[i];period=i}if(period<=0)return -1;let x1=corr[period-1]||0,x2=corr[period],x3=corr[period+1]||0,a=(x1+x3-2*x2)/2,b=(x3-x1)/2;if(a)period-=b/(2*a);return sampleRate/period}
 function freqInfo(f){let midi=69+12*Math.log2(f/440),near=Math.round(midi),cents=(midi-near)*100;return {midi:near,cents,name:noteNames[(near%12+12)%12],oct:Math.floor(near/12)-1}}
 async function startMic(){
+ if(micStarting)throw new Error('درخواست فعال‌سازی میکروفون در حال اجراست؛ کمی صبر کن.');
  if(!window.isSecureContext || !navigator.mediaDevices?.getUserMedia){
   const proto=location.protocol;
   throw new Error(proto==='file:'?'این صفحه در بستر امن اجرا نمی‌شود و امکان دسترسی به میکروفون وجود ندارد.':'دسترسی میکروفون در این بستر امن نیست. صفحه را از HTTPS باز کن.');
  }
- try{micStream=await navigator.mediaDevices.getUserMedia({audio:true})}
- catch(e){
-  const policy=document.permissionsPolicy||document.featurePolicy;
-  let microphoneAllowed='نامشخص';
-  try{if(policy&&typeof policy.allowsFeature==='function')microphoneAllowed=String(policy.allowsFeature('microphone'))}catch(_){}
-  const diagnostic=[
-   'خطای اصلی: '+(e&&e.name||'بدون نام'),
-   'پیام: '+(e&&e.message||String(e)),
-   'صفحه: '+location.href,
-   'SecureContext: '+String(window.isSecureContext),
-   'mediaDevices: '+String(!!navigator.mediaDevices),
-   'getUserMedia: '+String(!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)),
-   'اجازهٔ microphone در Policy: '+microphoneAllowed,
-   'وضعیت صفحه: '+document.visibilityState
-  ].join(' | ');
-  console.error('[LibraryMic]',diagnostic,e);
-  throw new Error(diagnostic);
- }let c=ctx();analyser=c.createAnalyser();analyser.fftSize=4096;micSource=c.createMediaStreamSource(micStream);micSource.connect(analyser);let buf=new Float32Array(analyser.fftSize);function loop(){if(!analyser)return;analyser.getFloatTimeDomainData(buf);let f=autoCorrelate(buf,c.sampleRate);if(f>45&&f<1500){let info=freqInfo(f);$('pitchName').textContent=info.name+' · '+info.oct;$('freq').textContent='فرکانس: '+f.toFixed(1)+' Hz';$('cents').textContent='اختلاف کوک: '+(info.cents>0?'+':'')+info.cents.toFixed(1)+' سنت';let angle=Math.max(-45,Math.min(45,info.cents*.9));$('needle').setAttribute('transform',`rotate(${angle} 160 145)`);$('tuneMeter').style.width=(50+Math.max(-50,Math.min(50,info.cents))*.9)+'%';if(keyTimer)keySamples.push((info.midi%12+12)%12)}micRAF=requestAnimationFrame(loop)}loop()}
+ micStarting=true;
+ const failures=[];
+ try{
+  // Prefer a raw mono input path. On some Android/WebView builds the default
+  // voice-processing chain fails to initialize even though RECORD_AUDIO is granted.
+  const attempts=[
+   {audio:{channelCount:{ideal:1},echoCancellation:false,noiseSuppression:false,autoGainControl:false}},
+   {audio:true}
+  ];
+  for(const constraints of attempts){
+   try{
+    micStream=await navigator.mediaDevices.getUserMedia(constraints);
+    break;
+   }catch(e){
+    failures.push((e&&e.name||'Error')+': '+(e&&e.message||String(e)));
+   }
+  }
+  if(!micStream){
+   const policy=document.permissionsPolicy||document.featurePolicy;
+   let microphoneAllowed='نامشخص';
+   try{if(policy&&typeof policy.allowsFeature==='function')microphoneAllowed=String(policy.allowsFeature('microphone'))}catch(_){}
+   const diagnostic=[
+    'راه‌اندازی منبع صوتی ناموفق بود: '+failures.join(' ؛ '),
+    'صفحه: '+location.href,
+    'SecureContext: '+String(window.isSecureContext),
+    'mediaDevices: '+String(!!navigator.mediaDevices),
+    'getUserMedia: '+String(!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)),
+    'اجازهٔ microphone در Policy: '+microphoneAllowed,
+    'وضعیت صفحه: '+document.visibilityState
+   ].join(' | ');
+   console.error('[LibraryMic]',diagnostic);
+   throw new Error(diagnostic);
+  }
+  const c=ctx();
+  analyser=c.createAnalyser();
+  analyser.fftSize=4096;
+  micSource=c.createMediaStreamSource(micStream);
+  micSource.connect(analyser);
+  const buf=new Float32Array(analyser.fftSize);
+  function loop(){
+   if(!analyser)return;
+   analyser.getFloatTimeDomainData(buf);
+   const f=autoCorrelate(buf,c.sampleRate);
+   if(f>45&&f<1500){
+    const info=freqInfo(f);
+    $('pitchName').textContent=info.name+' · '+info.oct;
+    $('freq').textContent='فرکانس: '+f.toFixed(1)+' Hz';
+    $('cents').textContent='اختلاف کوک: '+(info.cents>0?'+':'')+info.cents.toFixed(1)+' سنت';
+    const angle=Math.max(-45,Math.min(45,info.cents*.9));
+    $('needle').setAttribute('transform',`rotate(${angle} 160 145)`);
+    $('tuneMeter').style.width=(50+Math.max(-50,Math.min(50,info.cents))*.9)+'%';
+    if(keyTimer)keySamples.push((info.midi%12+12)%12);
+   }
+   micRAF=requestAnimationFrame(loop);
+  }
+  loop();
+ }catch(e){
+  if(micStream){micStream.getTracks().forEach(t=>t.stop());micStream=null;}
+  analyser=null;micSource=null;
+  throw e;
+ }finally{micStarting=false;}
+}
 async function toggleMic(){try{if(micStream){stopMic();return}$('micStatus').textContent='در انتظار تأیید دسترسی میکروفون از طرف اندروید…';await startMic();$('micBtn').textContent='⏸ توقف دریافت';$('micStatus').textContent='میکروفون فعال است؛ یک نت کشیده و واضح اجرا کن.'}catch(e){$('micStatus').textContent='⚠ '+e.message;console.error('[LibraryMic] tuner failure',e)}}
 function stopMic(){if(micRAF)cancelAnimationFrame(micRAF);micRAF=null;if(micStream)micStream.getTracks().forEach(t=>t.stop());micStream=null;analyser=null;micSource=null;$('micBtn').textContent='🎙 فعال‌سازی میکروفون';$('micStatus').textContent='میکروفون متوقف شد.';if(keyTimer){clearTimeout(keyTimer);keyTimer=null}}
 function startKeyDetect(){if(!micStream){$('keyResult').textContent='ابتدا میکروفون را در همین صفحه فعال کن.';return}keySamples=[];keyTimer=setTimeout(()=>{keyTimer=null;let counts=Array(12).fill(0);keySamples.forEach(n=>counts[n]++);let ranked=counts.map((v,i)=>({v,i})).sort((a,b)=>b.v-a.v);let major=[0,2,4,5,7,9,11],minor=[0,2,3,5,7,8,10];let candidates=[];for(let r=0;r<12;r++){for(let [type,ints] of [['ماژور',major],['مینور طبیعی',minor]]){let score=ints.reduce((s,x)=>s+counts[(r+x)%12],0);candidates.push({r,type,score})}}candidates.sort((a,b)=>b.score-a.score);let total=counts.reduce((a,b)=>a+b,0);if(total<8){$('keyResult').textContent='نمونه کافی دریافت نشد؛ ملودی واضح‌تری اجرا کن و دوباره تلاش کن.';return}let top=candidates.slice(0,3);$('keyResult').innerHTML='<b>گام‌های محتمل:</b><ol>'+top.map(x=>`<li>${noteNames[x.r]} ${x.type} — امتیاز نسبی ${Math.round(x.score/total*100)}٪</li>`).join('')+'</ol><p class="small">نت‌های پرتکرار: '+ranked.slice(0,6).map(x=>noteNames[x.i]).join('، ')+'</p>';},10000);$('keyResult').textContent='در حال شنیدن… ۱۰ ثانیه ملودی تک‌صدایی اجرا کن.'}
