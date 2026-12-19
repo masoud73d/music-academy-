@@ -219,10 +219,23 @@ async function startMic(){
  }
  try{micStream=await navigator.mediaDevices.getUserMedia({audio:true})}
  catch(e){
-  const messages={NotAllowedError:'دسترسی میکروفون رد شد. مجوز میکروفون برنامهٔ کتابخانه را در تنظیمات اندروید فعال کن.',PermissionDeniedError:'دسترسی میکروفون رد شد. مجوز میکروفون برنامهٔ کتابخانه را در تنظیمات اندروید فعال کن.',NotFoundError:'هیچ میکروفونی در دستگاه پیدا نشد.',NotReadableError:'میکروفون در دسترس نیست. مطمئن شو برنامهٔ دیگری از آن استفاده نمی‌کند و مجوز میکروفون کتابخانه فعال است.',OverconstrainedError:'تنظیمات درخواستی میکروفون پشتیبانی نمی‌شود.'};
-  throw new Error(messages[e.name]||('خطای میکروفون: '+e.message));
+  const policy=document.permissionsPolicy||document.featurePolicy;
+  let microphoneAllowed='نامشخص';
+  try{if(policy&&typeof policy.allowsFeature==='function')microphoneAllowed=String(policy.allowsFeature('microphone'))}catch(_){}
+  const diagnostic=[
+   'خطای اصلی: '+(e&&e.name||'بدون نام'),
+   'پیام: '+(e&&e.message||String(e)),
+   'صفحه: '+location.href,
+   'SecureContext: '+String(window.isSecureContext),
+   'mediaDevices: '+String(!!navigator.mediaDevices),
+   'getUserMedia: '+String(!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)),
+   'اجازهٔ microphone در Policy: '+microphoneAllowed,
+   'وضعیت صفحه: '+document.visibilityState
+  ].join(' | ');
+  console.error('[LibraryMic]',diagnostic,e);
+  throw new Error(diagnostic);
  }let c=ctx();analyser=c.createAnalyser();analyser.fftSize=4096;micSource=c.createMediaStreamSource(micStream);micSource.connect(analyser);let buf=new Float32Array(analyser.fftSize);function loop(){if(!analyser)return;analyser.getFloatTimeDomainData(buf);let f=autoCorrelate(buf,c.sampleRate);if(f>45&&f<1500){let info=freqInfo(f);$('pitchName').textContent=info.name+' · '+info.oct;$('freq').textContent='فرکانس: '+f.toFixed(1)+' Hz';$('cents').textContent='اختلاف کوک: '+(info.cents>0?'+':'')+info.cents.toFixed(1)+' سنت';let angle=Math.max(-45,Math.min(45,info.cents*.9));$('needle').setAttribute('transform',`rotate(${angle} 160 145)`);$('tuneMeter').style.width=(50+Math.max(-50,Math.min(50,info.cents))*.9)+'%';if(keyTimer)keySamples.push((info.midi%12+12)%12)}micRAF=requestAnimationFrame(loop)}loop()}
-async function toggleMic(){try{if(micStream){stopMic();return}$('micStatus').textContent='در انتظار تأیید دسترسی میکروفون از طرف اندروید…';await startMic();$('micBtn').textContent='⏸ توقف دریافت';$('micStatus').textContent='میکروفون فعال است؛ یک نت کشیده و واضح اجرا کن.'}catch(e){$('micStatus').textContent='⚠ '+e.message+' اگر دسترسی قبلاً رد شده، از تنظیمات گوشی ← برنامه‌ها ← کتابخانه ← مجوزها، میکروفون را فعال کن و دوباره تلاش کن.'}}
+async function toggleMic(){try{if(micStream){stopMic();return}$('micStatus').textContent='در انتظار تأیید دسترسی میکروفون از طرف اندروید…';await startMic();$('micBtn').textContent='⏸ توقف دریافت';$('micStatus').textContent='میکروفون فعال است؛ یک نت کشیده و واضح اجرا کن.'}catch(e){$('micStatus').textContent='⚠ '+e.message;console.error('[LibraryMic] tuner failure',e)}}
 function stopMic(){if(micRAF)cancelAnimationFrame(micRAF);micRAF=null;if(micStream)micStream.getTracks().forEach(t=>t.stop());micStream=null;analyser=null;micSource=null;$('micBtn').textContent='🎙 فعال‌سازی میکروفون';$('micStatus').textContent='میکروفون متوقف شد.';if(keyTimer){clearTimeout(keyTimer);keyTimer=null}}
 function startKeyDetect(){if(!micStream){$('keyResult').textContent='ابتدا میکروفون را در همین صفحه فعال کن.';return}keySamples=[];keyTimer=setTimeout(()=>{keyTimer=null;let counts=Array(12).fill(0);keySamples.forEach(n=>counts[n]++);let ranked=counts.map((v,i)=>({v,i})).sort((a,b)=>b.v-a.v);let major=[0,2,4,5,7,9,11],minor=[0,2,3,5,7,8,10];let candidates=[];for(let r=0;r<12;r++){for(let [type,ints] of [['ماژور',major],['مینور طبیعی',minor]]){let score=ints.reduce((s,x)=>s+counts[(r+x)%12],0);candidates.push({r,type,score})}}candidates.sort((a,b)=>b.score-a.score);let total=counts.reduce((a,b)=>a+b,0);if(total<8){$('keyResult').textContent='نمونه کافی دریافت نشد؛ ملودی واضح‌تری اجرا کن و دوباره تلاش کن.';return}let top=candidates.slice(0,3);$('keyResult').innerHTML='<b>گام‌های محتمل:</b><ol>'+top.map(x=>`<li>${noteNames[x.r]} ${x.type} — امتیاز نسبی ${Math.round(x.score/total*100)}٪</li>`).join('')+'</ol><p class="small">نت‌های پرتکرار: '+ranked.slice(0,6).map(x=>noteNames[x.i]).join('، ')+'</p>';},10000);$('keyResult').textContent='در حال شنیدن… ۱۰ ثانیه ملودی تک‌صدایی اجرا کن.'}
 window.addEventListener('beforeunload',()=>{stopMic();if(metroTimer)clearInterval(metroTimer)});
