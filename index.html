@@ -217,7 +217,7 @@ async function startMic(){
   const proto=location.protocol;
   throw new Error(proto==='file:'?'این صفحه در بستر امن اجرا نمی‌شود و امکان دسترسی به میکروفون وجود ندارد.':'دسترسی میکروفون در این بستر امن نیست. صفحه را از HTTPS باز کن.');
  }
- try{micStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}
+ try{micStream=await navigator.mediaDevices.getUserMedia({audio:true})}
  catch(e){
   const messages={NotAllowedError:'دسترسی میکروفون رد شد. مجوز میکروفون برنامهٔ کتابخانه را در تنظیمات اندروید فعال کن.',PermissionDeniedError:'دسترسی میکروفون رد شد. مجوز میکروفون برنامهٔ کتابخانه را در تنظیمات اندروید فعال کن.',NotFoundError:'هیچ میکروفونی در دستگاه پیدا نشد.',NotReadableError:'میکروفون در دسترس نیست. مطمئن شو برنامهٔ دیگری از آن استفاده نمی‌کند و مجوز میکروفون کتابخانه فعال است.',OverconstrainedError:'تنظیمات درخواستی میکروفون پشتیبانی نمی‌شود.'};
   throw new Error(messages[e.name]||('خطای میکروفون: '+e.message));
