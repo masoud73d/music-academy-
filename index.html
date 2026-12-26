@@ -37,7 +37,31 @@ ul{padding-right:20px}.list-clean{list-style:none;padding:0}.list-clean li{paddi
 footer{text-align:center;color:var(--muted);padding:20px;font-size:.82rem;border-top:1px solid #28283e}
 @media(max-width:650px){.menu-groups{grid-template-columns:1fr 1fr}.menu-group:last-child{grid-column:1/-1}}
 @media(max-width:420px){header{padding-top:18px}.menu-groups{grid-template-columns:1fr}.menu-group:last-child{grid-column:auto}.note-grid{gap:4px}.note{padding:9px 1px}.note b{font-size:1rem}.card{padding:14px}}
-.lesson{margin-top:14px}.lesson h3{color:var(--gold)}.lesson h4{color:var(--cyan)}.lesson details{background:#111a2a;border:1px solid #3c3b55;border-radius:12px;padding:12px;margin:9px 0}.lesson summary{cursor:pointer;color:#f1d49f;font-weight:bold}.lesson .example{background:#24223a;border-right:3px solid var(--cyan);padding:10px;border-radius:9px;margin:9px 0}</style>
+.lesson{margin-top:14px}.lesson h3{color:var(--gold)}.lesson h4{color:var(--cyan)}.lesson details{background:#111a2a;border:1px solid #3c3b55;border-radius:12px;padding:12px;margin:9px 0}.lesson summary{cursor:pointer;color:#f1d49f;font-weight:bold}.lesson .example{background:#24223a;border-right:3px solid var(--cyan);padding:10px;border-radius:9px;margin:9px 0}
+/* High-contrast controls: Android WebView can render native select text darker than CSS inheritance suggests. */
+label{color:#e4dcef!important}
+input,select,textarea{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  background-color:#202b40!important;
+  border:1.5px solid #aebbd0!important;
+  opacity:1!important;
+  color-scheme:dark;
+}
+select{
+  appearance:none;
+  -webkit-appearance:none;
+  background-image:linear-gradient(45deg,transparent 50%,#f2d69f 50%),linear-gradient(135deg,#f2d69f 50%,transparent 50%);
+  background-position:calc(100% - 18px) 50%,calc(100% - 12px) 50%;
+  background-size:6px 6px,6px 6px;
+  background-repeat:no-repeat;
+  padding-inline:14px 34px!important;
+  font-weight:600;
+}
+select option{background:#202b40!important;color:#fff!important}
+input::placeholder,textarea::placeholder{color:#c6cede!important;-webkit-text-fill-color:#c6cede!important;opacity:1}
+input:focus,select:focus,textarea:focus{outline:2px solid #e9bd72!important;outline-offset:2px;border-color:#e9bd72!important}
+</style>
 </head>
 <body>
 <header>
